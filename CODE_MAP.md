@@ -91,11 +91,11 @@ Supporting Files:
 * app/lib/engine/game_event.dart - Sealed GameEvent classes (same catalog as the JS events)
 * app/lib/engine/engine.dart - Barrel export
 * app/lib/main.dart - App entry point (portrait lock, TonkApp with an injected GameController)
-* app/lib/state/game_controller.dart - Match driver for the UI: human actions, paced AI turns, RoundSummary, autosave
+* app/lib/state/game_controller.dart - Match driver for the UI: human actions, paced AI turns, suggestedSpread/laySuggested, RoundSummary, autosave
 * app/lib/data/save_store.dart - SaveStore (shared_preferences, tonk_game_state) and MemorySaveStore
-* app/lib/ui/screens/home_screen.dart, table_screen.dart - Home (one Play/Continue button, new-match sheet, daily strip) and the game table (top bar with Raise, compact seats, bubble overlay, contextual action bar)
+* app/lib/ui/screens/home_screen.dart, table_screen.dart - Home (one Play/Continue button, new-match sheet, daily strip) and the game table (top bar with Raise, compact seats, bubble overlay, contextual action bar with one-tap suggested spread, card flight animation for laid and hit spreads)
 * app/lib/ui/screens/settings_screen.dart - Table theme, card backs, sound/haptics toggles, nickname
-* app/lib/ui/widgets/ - playing_card (+ DealIn), opponent_seat (compact seat + SpeechBubble), hand_view (fanned hand: tap select, long-press drag reorder), round_end_panel, celebration, profile_chip, new_match_sheet
+* app/lib/ui/widgets/ - playing_card (+ DealIn, selected and hinted glows), opponent_seat (compact seat + SpeechBubble), hand_view (fanned hand: tap select, long-press drag reorder, spread hints), round_end_panel, celebration, profile_chip, new_match_sheet
 * app/lib/ui/theme.dart - Lofi design tokens (TonkColors, TonkFonts, TonkMotion), ThemeData, glassPanel()
 * app/lib/ui/themes.dart - DeckTheme (6, from styles/themes.css), TableTheme (Night Room, Dusk Cookout, Rooftop; ids card_room/cookout/rooftop) with lamp glow colors
 * app/lib/ui/widgets/lofi_backdrop.dart - Screen background: table gradient, lamp glow, vignette, film grain

@@ -30,6 +30,7 @@ Tonk as a hype mobile card game on Android and iOS: solo play against AI charact
 
 ## Recently Completed
 
+- Spread hints, one-tap lay, card flight animations, piles centered lower (2026-11-30)
 - Decluttered home and table, fanned hand, contextual actions (2026-11-03)
 - Lofi redesign matched to the web game (palette, Cormorant + DM Sans, lamp glow and grain, glass panels, slower motion), lofi sfx, generated music loop, new icon and store art (2026-11-03)
 - M3: progression (XP, levels, bankroll and buy-ins, unlocks, achievements, daily challenge, profile screen), 119 tests (2026-10-11)

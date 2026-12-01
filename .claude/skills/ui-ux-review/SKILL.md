@@ -1,3 +1,8 @@
+---
+name: ui-ux-review
+description: "Review UI and UX in the codebase and give actionable usability, accessibility, and design-quality feedback."
+---
+
 # UI/UX Review Skill
 
 Invoke with: `/ui-ux-review [file or component name]`

@@ -5,7 +5,7 @@ Running history of what's been built and current state. Update after major chang
 ## Current State
 
 **Status:** Active Development
-**Last Updated:** 2026-10-11
+**Last Updated:** 2026-11-30
 **Version:** main (Flutter M0, uncommitted)
 
 ### What's Working
@@ -20,17 +20,23 @@ Running history of what's been built and current state. Update after major chang
 - Statistics tracking (wins, losses, streaks, tonks, knocks) recorded per round and shown in the settings modal (wired 2026-06-10)
 - Theme persistence via localStorage (stored in `tonk_settings.deckTheme`; other settings fields have defaults but no UI yet)
 
-- Flutter app in `app/` (ADR-004): playable on Android vs 1-3 AI characters with table talk, themes, sound, haptics, raise/call/fold betting, save/resume, and progression (XP, levels, bankroll, unlocks, achievements, daily challenge); 119 passing tests
+- Flutter app in `app/` (ADR-004): playable on Android vs 1-3 AI characters with table talk, themes, sound, haptics, raise/call/fold betting, save/resume, and progression (XP, levels, bankroll, unlocks, achievements, daily challenge), a fanned hand, spread hints with a one-tap lay, and card flight animations; 123 passing tests
 
 ### Known Issues
 - Web: no save/load of active game state (new game each session; `tonk_game_state` API exists in storage.js but is unused). The Dart engine has `Game.toJson/fromJson` for the mobile app.
 - Mobile: laying/hitting spreads, drag reorder, match end, stock-empty, the Tonk celebration, sound volume, and haptics were not yet hand-checked on a device (tests cover the logic).
+- Empty stock (both clients): when the stock hits 0 on your turn it can't be tapped; you draw from the discard, and the round ends when an AI draws from the empty stock. Matches the web game; noted, not changed.
 - Rule divergence: the mobile app has folding (passing a raise = fold); the web version does not.
 
 ### In Progress
 - Flutter mobile app: M0-M3 done; M4 build side done, store submission steps are with the user (store/README.md). See roadmap.md.
 
 ## Implementation History
+
+### 2026-11-30 - Spreads: Hints, One-Tap Lay, Card Flights, Centered Piles
+**What was built:** Cards that form a spread in your hand get a soft gold glow, and the action bar offers a gold one-tap button ("Spread 7s", "Spread 4-6♥") for the best spread (`GameController.suggestedSpread` / `laySuggested`). Laid and hit spreads animate: each card flies in an arc from the hand (or the AI's seat) to its tray slot, staggered. The stock and discard piles moved lower and away from the opponent seats, with the spreads tray beside them. 1 new widget test; 123 tests total. Verified on the emulator with an adb driver (flight frames captured, including a spread that went out for a Tonk). The emulator run showed old and new text overlapping mid-fade in the status line and top-bar pills; fixed with a shared `_sequentialFade` transition (fade out, then fade in). Installed on the Samsung.
+**Why:** User asked to work on spreads (laying and animations) and felt the piles sat too high, crowding the opponents.
+**Files affected:** app/lib/state/game_controller.dart; app/lib/ui/screens/table_screen.dart; app/lib/ui/widgets/hand_view.dart, playing_card.dart; app/test/widget_test.dart
 
 ### 2026-11-03 - Declutter Home and Table, Fanned Hand
 **What was built:** Home reduced to a profile chip, the hero, one primary Play/Continue/Refill button, a "New match" sheet (opponent picker, remembered in settings), and a slim daily strip. Table: top bar with pot, a Raise chip, and chips/score; compact opponent seats (avatar with card-count badge, active glow) with talk floating in an overlay; one-line status plus hand badge; a contextual action bar that only shows legal moves; a fanned hand with tap-to-select and long-press drag to reorder. Shorter controller status strings. 3 new widget tests (action bar states, fan reorder, bubble overlay); 122 tests total. Verified on the emulator with 2 and 3 opponents; store screenshots retaken; installed on the Samsung.

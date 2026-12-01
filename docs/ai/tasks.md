@@ -13,8 +13,9 @@ Active work. Update as items are completed and new work is identified.
 
 ## Up Next
 
+- [ ] User: judge spread flight speed on the Samsung (520ms per card, 70ms stagger in `_FlyingCard`) - Small
 - [ ] User review of characters.json (names, lines, styles) - Small
-- [ ] Manually verify on device: lay and hit spreads from the new layout, fan tapping and drag reorder by thumb, match end, stock empty, Tonk celebration, sound volume, haptics on a phone - Small
+- [ ] Manually verify on device: lay and hit spreads from the new layout (one-tap button, flight speed feel), fan tapping and drag reorder by thumb, match end, stock empty, Tonk celebration, sound volume, haptics on a phone - Small
 - [ ] User: listen to the lofi loop and sound effects on the phone; tune music volume (LofiMusic.volume) or regenerate if too busy - Small
 - [ ] Tune economy and XP numbers after real play (progression.dart, profile_controller.dart) - Small
 - [ ] User: replace [CONTACT EMAIL] in store/privacy-policy.html and host it on the website - Small
@@ -33,6 +34,8 @@ Active work. Update as items are completed and new work is identified.
 - [None]
 
 ## Recently Completed
+
+- [x] Spreads: gold hint glow on spreadable cards, one-tap suggested-spread button, arcing card flights for laid and hit spreads, piles centered lower, no-overlap text fades in the status line and top bar; verified on the emulator; 123 tests; installed on the Samsung - 2026-11-30
 
 - [x] Declutter: one-button home with new-match sheet, compact seats with floating talk, contextual action bar, Raise chip in the top bar, fanned hand with drag reorder; 122 tests; installed on the Samsung - 2026-11-03
 

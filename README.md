@@ -33,6 +33,25 @@
   <img src="store/screenshots/5-settings.png" alt="Tables and card backs to unlock" width="23%">
 </p>
 
+## Spread On 'Em
+
+When your hand holds a spread, the cards light up gold and one button lays it. Then the cards fly to the table.
+
+<table>
+  <tr>
+    <td align="center" width="25%"><img src="docs/screenshots/spread-hint.png" alt="Three 2s glow gold and a Spread 2s button appears"></td>
+    <td align="center" width="25%"><img src="docs/screenshots/spread-flight.png" alt="The 2s lift out of the hand and arc toward the table"></td>
+    <td align="center" width="25%"><img src="docs/screenshots/spread-laid.png" alt="The book of 2s sits in your tray"></td>
+    <td align="center" width="25%"><img src="docs/screenshots/tonk.png" alt="Going out with an empty hand: TONK with confetti"></td>
+  </tr>
+  <tr>
+    <td align="center"><b>1. Spot it</b><br><sub>Spreadable cards glow</sub></td>
+    <td align="center"><b>2. Lay it</b><br><sub>One tap, cards take flight</sub></td>
+    <td align="center"><b>3. On the table</b><br><sub>Ready for anyone to hit</sub></td>
+    <td align="center"><b>4. Go out</b><br><sub>Empty hand, TONK!</sub></td>
+  </tr>
+</table>
+
 ## Two Ways to Play
 
 | | **Mobile app** (`app/`) | **Web game** (repo root) |
@@ -83,6 +102,9 @@ New players start with four of them. Level up to bring Aunt Dot, Grandma Pearl, 
 
 ## Mobile App Features
 
+- **Fanned hand:** cards sit in your hand like real cards. Tap to pick, hold and drag to sort.
+- **One-tap spreads:** spreadable cards glow gold, one button lays your best spread, and the cards fly to the table
+- **Only what matters:** the action bar shows just the moves you can make right now
 - **Characters with mouths:** reactions to every knock, catch, raise, and Tonk
 - **Real betting:** raise, call, or fold, and the AI raises back
 - **Bankroll:** chips carry between matches (1,000 buy-in, daily bonus, and a refill if you go broke). Play money only, never sold.
@@ -144,12 +166,14 @@ styles/                   Web styles and deck themes
 tests/                    Web test suites
 store/                    Release kit: checklist, privacy policy, store art
 docs/ai/                  Memory, roadmap, tasks, and architecture decisions
+docs/screenshots/         README screenshots
 ```
 
 Highlights:
 
 - **One rulebook, two engines.** The Dart engine is a faithful port of the JS one, tested against the same cases plus a 1,000-round AI-vs-AI simulation that checks every chip and every card.
 - **Seeded randomness.** The same seed replays the same game, which is how the daily challenge deals everyone the same hand.
+- **Tested on a real table.** Widget tests run at a 360dp phone width, and an adb driver plays full matches on the emulator to capture animations frame by frame (the spread shots above came from it).
 - **Generated, not downloaded.** The sound effects, the lofi music loop, the app icon, and the store art are all made by scripts in `app/tool/`, so every asset is ours to ship. The two fonts are open source (SIL Open Font License).
 
 CI runs the web lint, tests, and build, plus Flutter analyze and tests, on every push and pull request to `main`.

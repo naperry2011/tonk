@@ -1,3 +1,8 @@
+---
+name: css-styling
+description: "Help with CSS architecture, responsive layouts, animations, and visual styling problems in the web game."
+---
+
 # CSS/Styling Skill
 
 Invoke with: `/css-styling [task description]`

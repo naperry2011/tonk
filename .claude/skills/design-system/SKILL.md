@@ -1,3 +1,8 @@
+---
+name: design-system
+description: "Create and maintain design tokens, colors, typography, spacing, and component patterns (actions: audit, create, tokens, document, component-library)."
+---
+
 # Design System Skill
 
 Invoke with: `/design-system [action]`

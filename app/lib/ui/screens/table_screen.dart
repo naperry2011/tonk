@@ -417,6 +417,18 @@ class _TopBar extends StatelessWidget {
   }
 }
 
+/// AnimatedSwitcher transition for changing text: the old text fades out in
+/// the first half, the new text fades in during the second half, so the two
+/// never overlap.
+Widget _sequentialFade(Widget child, Animation<double> animation) =>
+    FadeTransition(
+      opacity: CurvedAnimation(
+        parent: animation,
+        curve: const Interval(0.5, 1.0, curve: Curves.easeInOut),
+      ),
+      child: child,
+    );
+
 class _RaiseChip extends StatelessWidget {
   const _RaiseChip({required this.controller});
 
@@ -477,8 +489,7 @@ class _Pill extends StatelessWidget {
           const SizedBox(width: 4),
           AnimatedSwitcher(
             duration: TonkMotion.standard,
-            transitionBuilder: (child, animation) =>
-                FadeTransition(opacity: animation, child: child),
+            transitionBuilder: _sequentialFade,
             child: Text(
               label,
               key: ValueKey(label),
@@ -787,6 +798,7 @@ class _StatusLine extends StatelessWidget {
           Expanded(
             child: AnimatedSwitcher(
               duration: TonkMotion.quick,
+              transitionBuilder: _sequentialFade,
               layoutBuilder: (current, previous) => Stack(
                 alignment: Alignment.centerLeft,
                 children: [...previous, ?current],

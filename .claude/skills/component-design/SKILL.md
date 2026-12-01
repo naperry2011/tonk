@@ -1,3 +1,8 @@
+---
+name: component-design
+description: "Design and scaffold new UI components with good structure, reusability, and maintainability."
+---
+
 # Component Design Skill
 
 Invoke with: `/component-design [component name or description]`
